@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1.0, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Welcome to the Bank Application</h1>
+    <h2>Deposit Amount</h2>
+    <input type="number" placeholder="Deposit amount" id="deposit"><button onclick="deposit()">depsoit</button><br><br>
+    <h2>Withdraw Amount</h2>
+    <input type="number" id="withdraw" placeholder="withdraw amount"><button onclick="withdraw()">withdraw</button><br><br>
+    <h2>Personal Details</h2>
+    Name:<input id="name"><button onclick="start()">Start</button><br><br>
+     <p>Balance: <span id="balance">0</span></p>
+    <button onclick="showBalance()">Show Balance</button><br><br>
+    <script>
+        let balance=0;
+        
+        
+        function start(){
+            var name=document.getElementById("name").value;
+            if(name==""){
+                alert("Enter your name");
+            }
+            else{
+                alert("welcome" + name);
+            }
+        }
+        function deposit(){
+            let amount=parseInt(document.getElementById("deposit").value);
+            if(amount>0){
+                balance += amount;
+                updateBalanceDisplay();
+                document.getElementById("balance").innerText=balance;
+                alert("AMount deposited");
+            }
+                else
+                {
+                alert("Enter valid amount")
+                }
+            }
+            function withdraw(){
+                let amount=parseInt(document.getElementById("withdraw").value);
+                if(amount>0&& amount<=balance){
+                    balance-=amount;
+                    updateBalanceDisplay();
+                    document.getElementById("balance").innertext=balance;
+                    alert("successfully withdraw")
+                }
+                else{
+                    alert("Invalid")
+                }
+            }
+            
+        function showBalance() {
+            alert("Your balance is " + balance);
+        }
+
+        function updateBalanceDisplay() {
+            document.getElementById("balance").innerText = balance;
+        }
+            
+        
+
+            
+            
+
+
+
+        
+
+    </script>
+
+
+</body>
+</htm

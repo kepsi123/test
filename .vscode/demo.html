@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script type="text/javascript">
+        function calculate()
+{
+let Height=document.getElementById('InputHeight').value
+let Weight=document.getElementById('InputWeight').value
+BMI=Weight/(Height*Height);
+console.log(BMI);
+}
+function bmi()
+{
+    if(BMI<18.5){
+        document.getElementsById('result').innerText=("You are under weight and your bmi is"+bmi);
+    }else if(BMI<24.9){
+        document.getElementsById('result').innerText=("Normal weight and your bmi is"+bmi);
+    }else if(BMI<29.9){
+        document.getElementsById('result').innerText=("You are over weight and your bmi is"+bmi);
+    }else if(BMI>30){
+        document.getElementsById('result').innerText=("You are under obesity and your bmi is"+bmi);
+    }
+    console.log(BMI);
+    
+}
+
+    </script>
+    <form>
+        <table>
+        
+                <td>Height</td> <td><input type="number" id="InputHeight"></td>
+            </tr>
+            <tr>
+                <td>Weight</td> <td><input type="number" id="InputWeight"></td>
+            </tr>
+            <tr>
+
+                <td><button type="button" onclick="calculate()">Calculator</button></td>
+            </tr>
+            
+       
+       
+        </table>
+        <h3 id="result">Result:</h3>
+        
+
+    </form>
+</body>
+</html>
